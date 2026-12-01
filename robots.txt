@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shivshavkargupta-a11y.github.io/shivshankargupta-ai-india/sitemap.xml
+Sitemap: https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/sitemap.xml
