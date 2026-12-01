@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiv Shankar Gupta AI — Shiv Shankar Gupta AI India</title>
+<meta name="theme-color" content="#0a1c33">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="brand">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i class="dim"></i><i></i><i class="dim"></i><i></i><i></i><i class="dim"></i></span>
+    <h1>Shiv Shankar Gupta AI India</h1>
+  </div>
+
+  <main class="page">
+    <h2>Shiv Shankar Gupta AI</h2>
+    <p class="sub">AI that speaks every language — by typing or by voice.</p>
+
+    <div class="box">
+      <p><strong>Version:</strong> Shiv 6.63 (build 503)</p>
+      <p><strong>Uploaded by:</strong> Shiv Shankar Gupta</p>
+      <p><strong>Uploaded on:</strong> 1 December 2026</p>
+      <p><strong>What it does:</strong> Ask anything in your own language and get an answer, written or spoken. Keep your chats in one place, delete them whenever you wish.</p>
+    </div>
+
+    <h3>Download</h3>
+    <p>
+      <button class="btn" id="copyBtn" type="button">Copy download page link</button>
+    </p>
+    <p>
+      <a class="btn gold" href="downloads/Shiv-Shankar-Gupta-AI-62.apk" download>Download APK</a>
+    </p>
+    <p class="small" id="copyMsg" role="status"></p>
+
+  </main>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Copyright 2026 Shiv Shankar Gupta AI India. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copyBtn");
+  var msg = document.getElementById("copyMsg");
+  var link = window.location.href.split("#")[0];
+
+  function done() { msg.textContent = "Link copied."; }
+  function fail() { msg.textContent = "Could not copy. Long-press the address bar and copy it."; }
+
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done).catch(fail);
+    } else {
+      var t = document.createElement("textarea");
+      t.value = link;
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { fail(); }
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

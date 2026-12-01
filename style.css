@@ -77,3 +77,18 @@ footer{border-top:2px solid var(--line);margin-top:50px;padding:30px 0 44px;
 footer p{margin:0;font-size:.95rem;color:var(--soft)}
 
 @media (max-width:600px){body{font-size:18px}}
+
+/* ---- app cards + buttons ---- */
+.applist{display:flex;flex-direction:column;gap:14px;padding:22px 0 0}
+.appcard{display:block;text-decoration:none;background:var(--navy2);border:2px solid var(--line);
+  border-radius:14px;padding:22px 24px}
+.appcard:hover,.appcard:focus{border-color:var(--gold);background:var(--navy3)}
+.appcard .nm{display:block;color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:6px}
+.appcard .ds{display:block;color:var(--soft);font-size:.95rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:1rem;
+  padding:16px 26px;border-radius:12px;border:2px solid var(--line);
+  background:var(--navy2);color:#fff;font-family:inherit;cursor:pointer}
+.btn:hover,.btn:focus{border-color:var(--gold);background:var(--navy3)}
+.btn.gold{background:var(--gold);color:#0a1c33;border-color:var(--gold)}
+.btn.gold:hover,.btn.gold:focus{background:#ffd873;border-color:#ffd873}
+.small{color:var(--soft);font-size:.92rem}
