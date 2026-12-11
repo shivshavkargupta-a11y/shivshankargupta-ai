@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiv Shankar TV — Shiv Shankar Gupta AI</title>
+<meta name="description" content="Shiv Shankar TV — live TV app that builds its channel list from the internet.">
+<meta name="theme-color" content="#0a1c33">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="brand">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i class="dim"></i><i></i><i class="dim"></i><i></i><i></i><i class="dim"></i></span>
+    <h1>Shiv Shankar Gupta AI</h1>
+  </div>
+
+  <main class="page">
+    <h2>Shiv Shankar TV</h2>
+    <p class="sub">Live TV, in your language.</p>
+
+    <div class="box">
+      <p><strong>Version:</strong> 1.0</p>
+      <p><strong>Uploaded by:</strong> Shiv Shankar Gupta</p>
+      <p><strong>Uploaded on:</strong> 11 December 2026</p>
+      <p><strong>What it does:</strong> Open the app and the channel list arrives from the internet by itself — nothing is fixed inside the app. Watch live channels, search for one by name, and sort by category or language: Hindi, Bhojpuri, English, Tamil and more. Categories include news, Hindi, Bhojpuri, and Hindi / Bhojpuri / English films.</p>
+    </div>
+
+    <h3>What you can do</h3>
+    <ul>
+      <li>Watch live channels</li>
+      <li>Search any channel by name</li>
+      <li>Sort by category and language</li>
+      <li>Back, pause, previous channel, next channel, refresh</li>
+    </ul>
+
+    <h3>Download</h3>
+    <p>
+      <button class="btn" id="copyBtn" type="button">Copy download page link</button>
+    </p>
+    <p>
+      <a class="btn gold" href="downloads/Shiv-Shankar-TV.apk" download>Download APK</a>
+    </p>
+    <p class="small" id="copyMsg" role="status"></p>
+
+  </main>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Copyright 2026 Shiv Shankar Gupta AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copyBtn");
+  var msg = document.getElementById("copyMsg");
+  var link = window.location.href.split("#")[0];
+  function done() { msg.textContent = "Link copied."; }
+  function fail() { msg.textContent = "Could not copy. Long-press the address bar and copy it."; }
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done).catch(fail);
+    } else {
+      var t = document.createElement("textarea");
+      t.value = link; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { fail(); }
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
