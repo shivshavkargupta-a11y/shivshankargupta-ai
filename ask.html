@@ -68,9 +68,6 @@
 
   <section class="qa" id="qa" hidden>
     <div class="qline" id="qline"></div>
-    <div class="acts" id="qacts" hidden>
-      <button type="button" id="qcopy">Copy</button>
-    </div>
     <div class="aline" id="aline"></div>
     <div class="acts" id="acts" hidden>
       <button type="button" id="copy">Copy</button>
@@ -156,6 +153,8 @@
         if (!t) { flushList(); buf.push("<br>"); continue; }
         var mBul = t.match(/^[-*•]\s+(.*)$/);
         var mNum = t.match(/^(\d+)[.)]\s+(.*)$/);
+        var itemText = mBul ? mBul[1].trim() : (mNum ? mNum[2].trim() : "");
+        if ((mBul || mNum) && !itemText) { continue; }   // khaali bullet chhodo
         if (mBul || mNum) {
           var want = mBul ? "ul" : "ol";
           if (listType !== want) { flushList(); listType = want; buf.push("<" + want + ">"); }
@@ -206,8 +205,8 @@
     try { localStorage.setItem(MEMKEY, JSON.stringify(memory)); } catch (e) { }
   }
 
-  document.getElementById("qacts").hidden = true;
   document.getElementById("acts").hidden = true;
+  status.textContent = "";
 
   attach.addEventListener("click", function () { file.click(); });
   file.addEventListener("change", function () {
@@ -228,7 +227,6 @@
     qline.textContent = text;
     aline.textContent = "";
     acts.hidden = true;
-    document.getElementById("qacts").hidden = true;
     q.value = "";          // likhne ka box khaali
     fileNote.textContent = "";
 
@@ -247,7 +245,6 @@
         if (!out) out = "कोई जवाब नहीं आया। कृपया दोबारा कोशिश कीजिए।";
         aline.innerHTML = renderAnswer(out);
         acts.hidden = false;
-        document.getElementById("qacts").hidden = false;
         remember(text, out);
         setBusy(false);
       })
@@ -256,7 +253,6 @@
         if (err && err.name === "AbortError") { aline.textContent = "आपने जवाब रोक दिया।"; }
         else { aline.textContent = "जवाब नहीं आ पाया — इंटरनेट देख लीजिए, फिर कोशिश कीजिए।"; }
         acts.hidden = false;
-        document.getElementById("qacts").hidden = false;
         setBusy(false);
       });
   });
@@ -273,9 +269,6 @@
   }
   document.getElementById("copy").addEventListener("click", function () {
     copyText(aline.innerText || aline.textContent || "");
-  });
-  document.getElementById("qcopy").addEventListener("click", function () {
-    copyText(qline.textContent || "");
   });
 })();
 </script>
