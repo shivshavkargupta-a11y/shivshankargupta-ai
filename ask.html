@@ -140,6 +140,13 @@
       .then(function (t) {
         stopStatus();
         var out = (t || "").trim();
+        // Worker JSON bhejta hai: {"ok":true,"text":"..."} - usme se sirf jawaab nikaalo
+        try {
+          var d = JSON.parse(out);
+          if (d && typeof d === "object") {
+            out = (d.text || d.answer || d.msg || "").toString().trim();
+          }
+        } catch (e) { /* plain text hi hai */ }
         if (!out) out = "कोई जवाब नहीं आया। कृपया दोबारा कोशिश कीजिए।";
         aline.textContent = out;
         acts.hidden = false;
