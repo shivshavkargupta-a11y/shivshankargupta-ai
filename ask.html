@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask AI — Shiv Shankar Gupta AI</title>
+<meta name="description" content="Ask Shiv Shankar Gupta AI anything about this website and the apps.">
+<meta name="theme-color" content="#0a1c33">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+  .askwrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+  .qbox{width:100%;box-sizing:border-box;min-height:96px;padding:14px;border:2px solid #e3e3e3;
+        border-radius:14px;font-family:inherit;font-size:17px;line-height:1.45;color:#1b1b1b;
+        background:#fff;resize:vertical}
+  .qbox:focus{outline:none;border-color:#0a1c33}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .btn2{flex:1 1 140px;padding:15px 18px;border-radius:12px;border:2px solid #0a1c33;
+        background:#fff;color:#0a1c33;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+  .btn2.send{background:#0a1c33;color:#fff}
+  .btn2.stop{background:#8b1b1b;border-color:#8b1b1b;color:#fff}
+  .status{margin-top:16px;font-size:16px;color:#6b6b6b;min-height:22px}
+  .qa{margin-top:22px}
+  .qline{padding:14px 16px;border-radius:14px;background:#f4f4f4;color:#1b1b1b;font-size:17px;
+         line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .aline{margin-top:14px;color:#1b1b1b;font-size:18px;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .acts button{padding:11px 14px;border-radius:10px;border:1px solid #d6d6d6;background:#fff;
+               color:#1b1b1b;font-size:14px;font-family:inherit;cursor:pointer}
+  .hint{font-size:14px;color:#8a8a8a;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i class="dim"></i><i></i><i class="dim"></i><i></i><i></i><i class="dim"></i></span>
+    <h1>Shiv Shankar Gupta AI</h1>
+  </div>
+</div>
+
+<main class="askwrap">
+
+  <label for="q" class="sub" style="display:block;margin-bottom:10px">कृपया अपना सवाल लिखें</label>
+  <textarea id="q" class="qbox" placeholder="कृपया अपना सवाल लिखें" aria-label="कृपया अपना सवाल लिखें"></textarea>
+
+  <div class="row">
+    <button class="btn2" id="attach" type="button">फाइलें और फोटो चुनें</button>
+    <button class="btn2 send" id="send" type="button">भेजें</button>
+  </div>
+  <input type="file" id="file" accept="image/*,.pdf,.txt" multiple style="display:none">
+  <p class="hint" id="fileNote"></p>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="qa" id="qa" hidden>
+    <div class="qline" id="qline"></div>
+    <div class="aline" id="aline"></div>
+    <div class="acts" id="acts" hidden>
+      <button type="button" id="good">Good answer</button>
+      <button type="button" id="bad">Bad answer</button>
+      <button type="button" id="copy">Copy</button>
+      <button type="button" id="share">Share</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Copyright 2026 Shiv Shankar Gupta AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var WORKER = "https://khushi-brain.shivshavkargupta.workers.dev/answer?q=";
+
+  var q = document.getElementById("q");
+  var send = document.getElementById("send");
+  var attach = document.getElementById("attach");
+  var file = document.getElementById("file");
+  var fileNote = document.getElementById("fileNote");
+  var status = document.getElementById("status");
+  var qa = document.getElementById("qa");
+  var qline = document.getElementById("qline");
+  var aline = document.getElementById("aline");
+  var acts = document.getElementById("acts");
+
+  var busy = false, aborter = null, picked = [];
+
+  var thinking = ["Shiv Shankar Gupta AI सोच रहा है", "Shiv Shankar Gupta AI लिख रहा है", "Shiv Shankar Gupta AI देख रहा है"];
+  var tick = null, step = 0;
+
+  function startStatus() {
+    step = 0;
+    status.textContent = thinking[0] + "...";
+    tick = setInterval(function () {
+      step = (step + 1) % thinking.length;
+      status.textContent = thinking[step] + "...";
+    }, 2500);
+  }
+  function stopStatus() { if (tick) { clearInterval(tick); tick = null; } status.textContent = ""; }
+
+  function setBusy(b) {
+    busy = b;
+    send.textContent = b ? "रोकें" : "भेजें";
+    send.className = "btn2 " + (b ? "stop" : "send");
+  }
+
+  attach.addEventListener("click", function () { file.click(); });
+  file.addEventListener("change", function () {
+    picked = Array.prototype.slice.call(file.files || []);
+    fileNote.textContent = picked.length ? picked.map(function (f) { return f.name; }).join(", ") : "";
+  });
+
+  send.addEventListener("click", function () {
+    if (busy) {
+      if (aborter) { try { aborter.abort(); } catch (e) { } }
+      setBusy(false); stopStatus();
+      status.textContent = "";
+      return;
+    }
+    var text = q.value.trim();
+    if (!text) { q.focus(); return; }
+
+    qa.hidden = false;
+    qline.textContent = text;
+    aline.textContent = "";
+    acts.hidden = true;
+
+    setBusy(true);
+    startStatus();
+
+    aborter = new AbortController();
+    var url = WORKER + encodeURIComponent(text);
+
+    fetch(url, { method: "GET", signal: aborter.signal })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        stopStatus();
+        var out = (t || "").trim();
+        if (!out) out = "कोई जवाब नहीं आया। कृपया दोबारा कोशिश कीजिए।";
+        aline.textContent = out;
+        acts.hidden = false;
+        setBusy(false);
+      })
+      .catch(function (err) {
+        stopStatus();
+        if (err && err.name === "AbortError") { aline.textContent = "आपने जवाब रोक दिया।"; }
+        else { aline.textContent = "जवाब नहीं आ पाया — इंटरनेट देख लीजिए, फिर कोशिश कीजिए।"; }
+        acts.hidden = false;
+        setBusy(false);
+      });
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var t = aline.textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
+  });
+
+  document.getElementById("share").addEventListener("click", function () {
+    var t = aline.textContent || "";
+    if (navigator.share) { navigator.share({ title: "Shiv Shankar Gupta AI", text: t }).catch(function () { }); }
+    else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
+  });
+
+  document.getElementById("good").addEventListener("click", function () { status.textContent = "Thank you for the feedback."; setTimeout(function(){ status.textContent = ""; }, 2000); });
+  document.getElementById("bad").addEventListener("click", function () { status.textContent = "Thank you for the feedback."; setTimeout(function(){ status.textContent = ""; }, 2000); });
+})();
+</script>
+
+</body>
+</html>

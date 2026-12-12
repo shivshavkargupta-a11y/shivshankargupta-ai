@@ -92,3 +92,11 @@ footer p{margin:0;font-size:.95rem;color:var(--soft)}
 .btn.gold{background:var(--gold);color:#0a1c33;border-color:var(--gold)}
 .btn.gold:hover,.btn.gold:focus{background:#ffd873;border-color:#ffd873}
 .small{color:var(--soft);font-size:.92rem}
+
+/* ---- AI se sawal button ---- */
+.askband{padding:20px 0 6px}
+.askbtn{display:block;text-decoration:none;background:var(--navy2);border:2px solid var(--gold);
+  border-radius:16px;padding:20px 22px}
+.askbtn:hover,.askbtn:focus{background:var(--navy3)}
+.askttl{display:block;color:#fff;font-weight:800;font-size:1.18rem;margin-bottom:6px}
+.asksub{display:block;color:var(--soft);font-size:.98rem}
