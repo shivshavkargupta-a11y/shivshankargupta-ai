@@ -225,7 +225,7 @@
     qline.textContent = text;
     aline.textContent = "";
     acts.hidden = true;
-    document.getElementById("qacts").hidden = false;
+    document.getElementById("qacts").hidden = true;
     q.value = "";          // likhne ka box khaali
     fileNote.textContent = "";
 
@@ -244,6 +244,7 @@
         if (!out) out = "कोई जवाब नहीं आया। कृपया दोबारा कोशिश कीजिए।";
         aline.innerHTML = renderAnswer(out);
         acts.hidden = false;
+        document.getElementById("qacts").hidden = false;
         remember(text, out);
         setBusy(false);
       })
@@ -252,6 +253,7 @@
         if (err && err.name === "AbortError") { aline.textContent = "आपने जवाब रोक दिया।"; }
         else { aline.textContent = "जवाब नहीं आ पाया — इंटरनेट देख लीजिए, फिर कोशिश कीजिए।"; }
         acts.hidden = false;
+        document.getElementById("qacts").hidden = false;
         setBusy(false);
       });
   });
