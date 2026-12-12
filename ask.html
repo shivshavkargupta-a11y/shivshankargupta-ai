@@ -55,10 +55,11 @@
 
   <section class="qa" id="qa" hidden>
     <div class="qline" id="qline"></div>
+    <div class="acts" id="qacts" hidden>
+      <button type="button" id="qcopy">Copy</button>
+    </div>
     <div class="aline" id="aline"></div>
     <div class="acts" id="acts" hidden>
-      <button type="button" id="good">Good answer</button>
-      <button type="button" id="bad">Bad answer</button>
       <button type="button" id="copy">Copy</button>
     </div>
   </section>
@@ -91,6 +92,35 @@
 
   var busy = false, aborter = null, picked = [];
   var memory = [];
+
+  // ---- Jawaab ka apna khazana (cache) ----
+  // Ek hi sawal dobara poocha jaye to worker ko bilkul nahi bulate.
+  var CACHEKEY = "shiv_web_cache";
+  var CACHE_DAYS = 7;
+  function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function cacheGet(question) {
+    try {
+      var all = JSON.parse(localStorage.getItem(CACHEKEY) || "{}");
+      var e = all[norm(question)];
+      if (e && e.t && e.a) {
+        var ageDays = (Date.now() - e.t) / 86400000;
+        if (ageDays < CACHE_DAYS) return e.a;
+      }
+    } catch (e) { }
+    return null;
+  }
+  function cachePut(question, answer) {
+    try {
+      var all = JSON.parse(localStorage.getItem(CACHEKEY) || "{}");
+      all[norm(question)] = { a: answer, t: Date.now() };
+      var keys = Object.keys(all);
+      if (keys.length > 60) {
+        keys.sort(function (x, y) { return all[x].t - all[y].t; });
+        for (var i = 0; i < keys.length - 60; i++) delete all[keys[i]];
+      }
+      localStorage.setItem(CACHEKEY, JSON.stringify(all));
+    } catch (e) { }
+  }
 
   try {
     var saved = JSON.parse(localStorage.getItem(MEMKEY) || "[]");
@@ -141,6 +171,18 @@
     qline.textContent = text;
     aline.textContent = "";
     acts.hidden = true;
+    document.getElementById("qacts").hidden = false;
+    q.value = "";          // likhne ka box khaali
+    fileNote.textContent = "";
+
+    // Pehle apna khazana dekho - mil gaya to worker ko bulao hi nahi
+    var hit = cacheGet(text);
+    if (hit) {
+      aline.textContent = hit;
+      acts.hidden = false;
+      remember(text, hit);
+      return;
+    }
 
     setBusy(true);
     startStatus();
@@ -158,6 +200,7 @@
         aline.textContent = out;
         acts.hidden = false;
         remember(text, out);
+        cachePut(text, out);
         setBusy(false);
       })
       .catch(function (err) {
@@ -169,18 +212,21 @@
       });
   });
 
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t);
+    } else {
+      var x = document.createElement("textarea");
+      x.value = t; document.body.appendChild(x); x.select();
+      try { document.execCommand("copy"); } catch (e) { }
+      document.body.removeChild(x);
+    }
+  }
   document.getElementById("copy").addEventListener("click", function () {
-    var t = aline.textContent || "";
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
+    copyText(aline.textContent || "");
   });
-
-  document.getElementById("good").addEventListener("click", function () {
-    status.textContent = "Thank you for the feedback.";
-    setTimeout(function () { status.textContent = ""; }, 2000);
-  });
-  document.getElementById("bad").addEventListener("click", function () {
-    status.textContent = "Thank you for the feedback.";
-    setTimeout(function () { status.textContent = ""; }, 2000);
+  document.getElementById("qcopy").addEventListener("click", function () {
+    copyText(qline.textContent || "");
   });
 })();
 </script>
