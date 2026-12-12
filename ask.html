@@ -60,7 +60,6 @@
       <button type="button" id="good">Good answer</button>
       <button type="button" id="bad">Bad answer</button>
       <button type="button" id="copy">Copy</button>
-      <button type="button" id="share">Share</button>
     </div>
   </section>
 
@@ -74,7 +73,10 @@
 
 <script>
 (function () {
-  var WORKER = "https://khushi-brain.shivshavkargupta.workers.dev/answer?q=";
+  // plain=1 -> worker seedha text lauta ta hai (koi JSON nahi)
+  // src=web -> worker ko pata rahe ki yeh website hai, app nahi
+  var WORKER = "https://khushi-brain.shivshavkargupta.workers.dev/answer?plain=1&src=web&q=";
+  var MEMKEY = "shiv_web_chat";
 
   var q = document.getElementById("q");
   var send = document.getElementById("send");
@@ -88,6 +90,12 @@
   var acts = document.getElementById("acts");
 
   var busy = false, aborter = null, picked = [];
+  var memory = [];
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(MEMKEY) || "[]");
+    if (Array.isArray(saved)) memory = saved.slice(-6);
+  } catch (e) { }
 
   var thinking = ["Shiv Shankar Gupta AI सोच रहा है", "Shiv Shankar Gupta AI लिख रहा है", "Shiv Shankar Gupta AI देख रहा है"];
   var tick = null, step = 0;
@@ -108,6 +116,12 @@
     send.className = "btn2 " + (b ? "stop" : "send");
   }
 
+  function remember(question, answer) {
+    memory.push({ q: question, a: answer });
+    if (memory.length > 6) memory = memory.slice(-6);
+    try { localStorage.setItem(MEMKEY, JSON.stringify(memory)); } catch (e) { }
+  }
+
   attach.addEventListener("click", function () { file.click(); });
   file.addEventListener("change", function () {
     picked = Array.prototype.slice.call(file.files || []);
@@ -118,7 +132,6 @@
     if (busy) {
       if (aborter) { try { aborter.abort(); } catch (e) { } }
       setBusy(false); stopStatus();
-      status.textContent = "";
       return;
     }
     var text = q.value.trim();
@@ -133,23 +146,18 @@
     startStatus();
 
     aborter = new AbortController();
-    var url = WORKER + encodeURIComponent(text) + "&site=1";
+    var url = WORKER + encodeURIComponent(text) +
+              "&hist=" + encodeURIComponent(JSON.stringify(memory));
 
     fetch(url, { method: "GET", signal: aborter.signal })
       .then(function (r) { return r.text(); })
       .then(function (t) {
         stopStatus();
         var out = (t || "").trim();
-        // Worker JSON bhejta hai: {"ok":true,"text":"..."} - usme se sirf jawaab nikaalo
-        try {
-          var d = JSON.parse(out);
-          if (d && typeof d === "object") {
-            out = (d.text || d.answer || d.msg || "").toString().trim();
-          }
-        } catch (e) { /* plain text hi hai */ }
         if (!out) out = "कोई जवाब नहीं आया। कृपया दोबारा कोशिश कीजिए।";
         aline.textContent = out;
         acts.hidden = false;
+        remember(text, out);
         setBusy(false);
       })
       .catch(function (err) {
@@ -166,14 +174,14 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
   });
 
-  document.getElementById("share").addEventListener("click", function () {
-    var t = aline.textContent || "";
-    if (navigator.share) { navigator.share({ title: "Shiv Shankar Gupta AI", text: t }).catch(function () { }); }
-    else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
+  document.getElementById("good").addEventListener("click", function () {
+    status.textContent = "Thank you for the feedback.";
+    setTimeout(function () { status.textContent = ""; }, 2000);
   });
-
-  document.getElementById("good").addEventListener("click", function () { status.textContent = "Thank you for the feedback."; setTimeout(function(){ status.textContent = ""; }, 2000); });
-  document.getElementById("bad").addEventListener("click", function () { status.textContent = "Thank you for the feedback."; setTimeout(function(){ status.textContent = ""; }, 2000); });
+  document.getElementById("bad").addEventListener("click", function () {
+    status.textContent = "Thank you for the feedback.";
+    setTimeout(function () { status.textContent = ""; }, 2000);
+  });
 })();
 </script>
 
