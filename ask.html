@@ -28,6 +28,19 @@
   .acts button{padding:11px 14px;border-radius:10px;border:1px solid #d6d6d6;background:#fff;
                color:#1b1b1b;font-size:14px;font-family:inherit;cursor:pointer}
   .hint{font-size:14px;color:#8a8a8a;margin-top:10px}
+  .aline a{color:#0a5ea8;text-decoration:underline;word-break:break-word}
+  .aline ul,.aline ol{margin:10px 0 10px 22px;padding:0}
+  .aline li{margin:6px 0}
+  .aline strong{font-weight:800}
+  .codebox{margin:14px 0;border:1px solid #d6d6d6;border-radius:12px;overflow:hidden;background:#fbfbfb}
+  .codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;
+            padding:9px 12px;background:#f0f0f0;border-bottom:1px solid #e0e0e0}
+  .codelang{font-size:13px;color:#555;font-weight:700}
+  .copycode{padding:8px 12px;border-radius:8px;border:1px solid #0a1c33;background:#0a1c33;
+            color:#fff;font-size:13px;font-family:inherit;cursor:pointer}
+  .codebox pre{margin:0;padding:14px;overflow:auto;font-size:14px;line-height:1.5;
+               white-space:pre;font-family:ui-monospace,Menlo,Consolas,monospace}
+
 </style>
 </head>
 <body>
@@ -93,39 +106,80 @@
   var busy = false, aborter = null, picked = [];
   var memory = [];
 
-  // ---- Jawaab ka apna khazana (cache) ----
-  // Ek hi sawal dobara poocha jaye to worker ko bilkul nahi bulate.
-  var CACHEKEY = "shiv_web_cache";
-  var CACHE_DAYS = 7;
-  function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
-  function cacheGet(question) {
-    try {
-      var all = JSON.parse(localStorage.getItem(CACHEKEY) || "{}");
-      var e = all[norm(question)];
-      if (e && e.t && e.a) {
-        var ageDays = (Date.now() - e.t) / 86400000;
-        if (ageDays < CACHE_DAYS) return e.a;
-      }
-    } catch (e) { }
-    return null;
+
+  // ---- jawaab ko saaf dikhane wala hissa ----
+  // bullet, click karne layak link, aur code ka alag dibba (Copy code ke saath)
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function cachePut(question, answer) {
-    try {
-      var all = JSON.parse(localStorage.getItem(CACHEKEY) || "{}");
-      all[norm(question)] = { a: answer, t: Date.now() };
-      var keys = Object.keys(all);
-      if (keys.length > 60) {
-        keys.sort(function (x, y) { return all[x].t - all[y].t; });
-        for (var i = 0; i < keys.length - 60; i++) delete all[keys[i]];
+  function inlineMd(s) {
+    var t = esc(s);
+    // [label](url) -> link
+    t = t.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    // khula link -> link
+    t = t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,
+      '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    // **bold**
+    t = t.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    return t;
+  }
+  function renderAnswer(text) {
+    var parts = String(text || "").split(/```/);
+    var out = "";
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (i % 2 === 1) {
+        // code ka hissa
+        var lines = seg.replace(/^\n/, "").split("\n");
+        var lang = "";
+        if (lines.length && /^[a-zA-Z0-9+#-]{1,15}$/.test(lines[0].trim())) {
+          lang = lines[0].trim(); lines.shift();
+        }
+        var code = lines.join("\n").replace(/\s+$/, "");
+        out += '<div class="codebox"><div class="codehead"><span class="codelang">' +
+               esc(lang || "code") + '</span>' +
+               '<button class="copycode" type="button" data-code="' +
+               encodeURIComponent(code) + '">Copy code</button></div>' +
+               '<pre><code>' + esc(code) + '</code></pre></div>';
+        continue;
       }
-      localStorage.setItem(CACHEKEY, JSON.stringify(all));
-    } catch (e) { }
+      // saada hissa - line by line
+      var raw = seg.split("\n"), buf = [], listType = null;
+      function flushList() {
+        if (listType) { buf.push("</" + listType + ">"); listType = null; }
+      }
+      for (var k = 0; k < raw.length; k++) {
+        var ln = raw[k];
+        var t = ln.trim();
+        if (!t) { flushList(); buf.push("<br>"); continue; }
+        var mBul = t.match(/^[-*•]\s+(.*)$/);
+        var mNum = t.match(/^(\d+)[.)]\s+(.*)$/);
+        if (mBul || mNum) {
+          var want = mBul ? "ul" : "ol";
+          if (listType !== want) { flushList(); listType = want; buf.push("<" + want + ">"); }
+          buf.push("<li>" + inlineMd(mBul ? mBul[1] : mNum[2]) + "</li>");
+        } else {
+          flushList();
+          buf.push("<div>" + inlineMd(t) + "</div>");
+        }
+      }
+      flushList();
+      out += buf.join("");
+    }
+    return out;
   }
 
-  try {
-    var saved = JSON.parse(localStorage.getItem(MEMKEY) || "[]");
-    if (Array.isArray(saved)) memory = saved.slice(-6);
-  } catch (e) { }
+  // Copy code buttons (ek hi listener, sab par lagta hai)
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest(".copycode") : null;
+    if (!btn) return;
+    var code = decodeURIComponent(btn.getAttribute("data-code") || "");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code);
+    btn.textContent = "Copied";
+    setTimeout(function () { btn.textContent = "Copy code"; }, 1500);
+  });
 
   var thinking = ["Shiv Shankar Gupta AI सोच रहा है", "Shiv Shankar Gupta AI लिख रहा है", "Shiv Shankar Gupta AI देख रहा है"];
   var tick = null, step = 0;
@@ -175,15 +229,6 @@
     q.value = "";          // likhne ka box khaali
     fileNote.textContent = "";
 
-    // Pehle apna khazana dekho - mil gaya to worker ko bulao hi nahi
-    var hit = cacheGet(text);
-    if (hit) {
-      aline.textContent = hit;
-      acts.hidden = false;
-      remember(text, hit);
-      return;
-    }
-
     setBusy(true);
     startStatus();
 
@@ -197,10 +242,9 @@
         stopStatus();
         var out = (t || "").trim();
         if (!out) out = "कोई जवाब नहीं आया। कृपया दोबारा कोशिश कीजिए।";
-        aline.textContent = out;
+        aline.innerHTML = renderAnswer(out);
         acts.hidden = false;
         remember(text, out);
-        cachePut(text, out);
         setBusy(false);
       })
       .catch(function (err) {
@@ -223,7 +267,7 @@
     }
   }
   document.getElementById("copy").addEventListener("click", function () {
-    copyText(aline.textContent || "");
+    copyText(aline.innerText || aline.textContent || "");
   });
   document.getElementById("qcopy").addEventListener("click", function () {
     copyText(qline.textContent || "");
