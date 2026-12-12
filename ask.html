@@ -133,7 +133,7 @@
     startStatus();
 
     aborter = new AbortController();
-    var url = WORKER + encodeURIComponent(text);
+    var url = WORKER + encodeURIComponent(text) + "&site=1";
 
     fetch(url, { method: "GET", signal: aborter.signal })
       .then(function (r) { return r.text(); })
