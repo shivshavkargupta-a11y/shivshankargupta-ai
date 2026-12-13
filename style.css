@@ -107,3 +107,12 @@ footer p{margin:0;font-size:.95rem;color:var(--soft)}
 .empty{color:#9fb3cc;font-size:15px;margin-top:14px}
 
 .picknote{margin:22px 0 6px;color:#eef1f5;font-size:17px;font-weight:600}
+
+/* ---- music track ---- */
+.track{background:#0d1626;border:1px solid #2a3a52;border-radius:14px;padding:16px;margin-bottom:14px}
+.tname{margin:0 0 4px;color:#eef1f5;font-size:17px;font-weight:700}
+.tfree{margin:0 0 10px;color:#7fd1ff;font-size:13px}
+.track audio{width:100%;margin-bottom:10px}
+.trow{margin:0}
+.btn2.gold{display:inline-block;text-decoration:none;background:#c9a227;color:#0a1c33;
+  padding:12px 20px;border-radius:10px;font-weight:800;font-size:15px}
