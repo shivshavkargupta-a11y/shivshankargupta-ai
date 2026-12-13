@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps — Shiv Shankar Gupta AI</title>
+<meta name="description" content="All app categories.">
+<meta name="theme-color" content="#0a1c33">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i class="dim"></i><i></i><i class="dim"></i><i></i><i></i><i class="dim"></i></span>
+    <h1>Shiv Shankar Gupta AI</h1>
+  </div>
+</div>
+
+<main class="wrap page">
+  <h2>Apps</h2>
+  <p class="sub">ऐप्स — choose a type</p>
+
+  <label for="srch" class="sub" style="display:block;margin:18px 0 8px">Search apps</label>
+  <input id="srch" class="qbox" type="search" placeholder="Search apps" aria-label="Search apps" style="min-height:auto;padding:13px">
+
+  <div class="catlist" id="list">
+      <a class="appcard" href="apps-all.html"><span class="nm">All apps</span><span class="ds">Every app made by Shiv Shankar Gupta AI</span></a>
+      <a class="appcard" href="apps-entertain.html"><span class="nm">Entertainment</span><span class="ds">TV, video and fun apps</span></a>
+      <a class="appcard" href="apps-ai.html"><span class="nm">AI projects</span><span class="ds">AI apps and experiments</span></a>
+      <a class="appcard" href="apps-tools.html"><span class="nm">Tools</span><span class="ds">Everyday helpful apps</span></a>
+      <a class="appcard" href="apps-education.html"><span class="nm">Education</span><span class="ds">Learning apps</span></a>
+      <a class="appcard" href="apps-games.html"><span class="nm">Games</span><span class="ds">Games and play</span></a>
+      <a class="appcard" href="apps-health.html"><span class="nm">Health</span><span class="ds">Health and fitness apps</span></a>
+  </div>
+
+  <p style="margin-top:26px"><a class="btn" href="categories.html">All categories</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Copyright 2026 Shiv Shankar Gupta AI. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var box = document.getElementById("srch");
+  var list = document.getElementById("list");
+  var empty = document.getElementById("empty");
+  var sel = document.getElementById("filter");
+  if (!box || !list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll(".appcard"));
+  function run() {
+    var v = box.value.toLowerCase().trim();
+    var cat = sel ? sel.value : "";
+    var shown = 0;
+    items.forEach(function (el) {
+      var okText = !v || el.textContent.toLowerCase().indexOf(v) >= 0;
+      var okCat = !cat || el.getAttribute("data-cat") === cat;
+      var hit = okText && okCat;
+      el.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    if (empty) empty.style.display = shown ? "none" : "";
+  }
+  box.addEventListener("input", run);
+  if (sel) sel.addEventListener("change", run);
+})();
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools — Shiv Shankar Gupta AI</title>
-<meta name="description" content="Apps and projects in the Tools category, made by Shiv Shankar Gupta AI.">
+<title>Health — Shiv Shankar Gupta AI</title>
+<meta name="description" content="Health and fitness apps">
 <meta name="theme-color" content="#0a1c33">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
@@ -19,21 +19,17 @@
 </div>
 
 <main class="wrap page">
+  <h2>Health</h2>
+  <p class="sub">Health and fitness apps</p>
 
-  <h2>Tools</h2>
-  <p class="sub">औजार — apps and projects</p>
-
-  <label for="srch" class="sub" style="display:block;margin:18px 0 8px">Search apps and projects</label>
-  <input id="srch" class="qbox" type="search" placeholder="Search apps and projects"
-         aria-label="Search apps and projects" style="min-height:auto;padding:13px">
+  <label for="srch" class="sub" style="display:block;margin:18px 0 8px">Search apps</label>
+  <input id="srch" class="qbox" type="search" placeholder="Search apps" aria-label="Search apps" style="min-height:auto;padding:13px">
 
   <div class="catlist" id="list">
-    <p class="empty" id="empty">No apps in this category yet.</p>
+    <p class="empty" id="empty">Nothing here yet.</p>
   </div>
 
-  <p style="margin-top:26px">
-    <a class="btn" href="categories.html">All categories</a>
-  </p>
+  <p style="margin-top:26px"><a class="btn" href="categories.html">All categories</a></p>
 
 </main>
 
@@ -42,26 +38,30 @@
     <p>Copyright 2026 Shiv Shankar Gupta AI. All rights reserved.</p>
   </div>
 </footer>
-
 <script>
 (function () {
   var box = document.getElementById("srch");
   var list = document.getElementById("list");
   var empty = document.getElementById("empty");
+  var sel = document.getElementById("filter");
+  if (!box || !list) return;
   var items = Array.prototype.slice.call(list.querySelectorAll(".appcard"));
-
-  box.addEventListener("input", function () {
+  function run() {
     var v = box.value.toLowerCase().trim();
+    var cat = sel ? sel.value : "";
     var shown = 0;
     items.forEach(function (el) {
-      var hit = !v || el.textContent.toLowerCase().indexOf(v) >= 0;
+      var okText = !v || el.textContent.toLowerCase().indexOf(v) >= 0;
+      var okCat = !cat || el.getAttribute("data-cat") === cat;
+      var hit = okText && okCat;
       el.style.display = hit ? "" : "none";
       if (hit) shown++;
     });
     if (empty) empty.style.display = shown ? "none" : "";
-  });
+  }
+  box.addEventListener("input", run);
+  if (sel) sel.addEventListener("change", run);
 })();
 </script>
-
 </body>
 </html>
