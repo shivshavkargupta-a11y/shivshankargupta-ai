@@ -7,11 +7,8 @@
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/app.html</loc><priority>0.9</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/app-tv.html</loc><priority>0.9</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/ask.html</loc><priority>0.9</priority></url>
-  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/categories.html</loc><priority>0.7</priority></url>
-  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/cat-all.html</loc><priority>0.7</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/cat-music.html</loc><priority>0.7</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/cat-apps.html</loc><priority>0.7</priority></url>
-  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/apps-all.html</loc><priority>0.7</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/apps-entertain.html</loc><priority>0.7</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/apps-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/apps-tools.html</loc><priority>0.7</priority></url>
@@ -30,4 +27,33 @@
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-instrumental.html</loc><priority>0.6</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-lofi.html</loc><priority>0.6</priority></url>
   <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-remix.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-baul.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-bhangra.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-bihu.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-bollywood.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-breakup.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-carnatic.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-classical.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-fusion.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-garba.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-ghazal.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-hawa.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-hiphop.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-indie.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-indipop.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-kids.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-kirtan.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-lavani.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-morning.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-motivational.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-night.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-patriotic.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-qawwali.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-rain.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-rock.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-sleep.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-study.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-sufi.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-train.html</loc><priority>0.6</priority></url>
+  <url><loc>https://shivshavkargupta-a11y.github.io/shivshankargupta-ai/music-wedding.html</loc><priority>0.6</priority></url>
 </urlset>
