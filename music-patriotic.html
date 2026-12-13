@@ -22,7 +22,10 @@
   <h2>Desh bhakti</h2>
   <p class="sub">संगीत</p>
 
-  <input id="srch" class="qbox" type="search" placeholder="Search music" aria-label="Search music" style="min-height:auto;padding:13px;margin-top:18px">
+  <p class="total">Total 0 music</p>
+  <p class="free">Copyright free music</p>
+
+  <input id="srch" class="qbox" type="search" placeholder="Search music" aria-label="Search music" style="min-height:auto;padding:13px;margin:16px 0 18px">
 
   <details class="menu">
     <summary>Music</summary>
@@ -81,5 +84,24 @@
     <p>Copyright 2026 Shiv Shankar Gupta AI. All rights reserved.</p>
   </div>
 </footer>
+<script>
+(function () {
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".playbtn") : null;
+    if (!b) return;
+    var a = b.parentNode.querySelector("audio");
+    if (!a) return;
+    if (a.paused) {
+      document.querySelectorAll("audio").forEach(function (x) { if (x !== a) x.pause(); });
+      a.play();
+      b.textContent = "Pause";
+    } else {
+      a.pause();
+      b.textContent = "Play";
+    }
+    a.onended = function () { b.textContent = "Play"; };
+  });
+})();
+</script>
 </body>
 </html>
