@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Music — Shiv Shankar Gupta AI</title>
-<meta name="description" content="Music by Shiv Shankar Gupta AI.">
+<meta name="description" content="Music on Shiv Shankar Gupta AI.">
 <meta name="theme-color" content="#0a1c33">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
@@ -19,25 +19,28 @@
 </div>
 
 <main class="wrap page">
-
-
   <h2>Music</h2>
   <p class="sub">संगीत</p>
+
   <input id="srch" class="qbox" type="search" placeholder="Search music" aria-label="Search music" style="min-height:auto;padding:13px;margin-top:18px">
-  <select id="filter" class="qbox" aria-label="Filter" style="min-height:auto;padding:13px;width:100%">
-    <option value="">All music</option>
-    <option value="horror">Horror story music</option>
-    <option value="sad">Sad</option>
-    <option value="love">Love</option>
-    <option value="romantic">Romantic</option>
-    <option value="devotional">Devotional</option>
-    <option value="bhajan">Bhajan</option>
-    <option value="party">Party</option>
-    <option value="folk">Folk</option>
-    <option value="instrumental">Instrumental</option>
-    <option value="lofi">Lofi</option>
-    <option value="remix">Remix</option>
-  </select>
+
+  <details class="menu">
+    <summary>Music</summary>
+    <div class="menulinks">
+      <a href="music-all.html">All music</a>
+      <a href="music-horror.html">Horror story music</a>
+      <a href="music-sad.html">Sad</a>
+      <a href="music-love.html">Love</a>
+      <a href="music-romantic.html">Romantic</a>
+      <a href="music-devotional.html">Devotional</a>
+      <a href="music-bhajan.html">Bhajan</a>
+      <a href="music-party.html">Party</a>
+      <a href="music-folk.html">Folk</a>
+      <a href="music-instrumental.html">Instrumental</a>
+      <a href="music-lofi.html">Lofi</a>
+      <a href="music-remix.html">Remix</a>
+    </div>
+  </details>
 
   <div class="catlist" id="list">
     <p class="empty" id="empty">Nothing here yet.</p>
@@ -50,30 +53,5 @@
     <p>Copyright 2026 Shiv Shankar Gupta AI. All rights reserved.</p>
   </div>
 </footer>
-<script>
-(function () {
-  var box = document.getElementById("srch");
-  var list = document.getElementById("list");
-  var empty = document.getElementById("empty");
-  var sel = document.getElementById("filter");
-  if (!box || !list) return;
-  var items = Array.prototype.slice.call(list.querySelectorAll(".appcard"));
-  function run() {
-    var v = box.value.toLowerCase().trim();
-    var cat = sel ? sel.value : "";
-    var shown = 0;
-    items.forEach(function (el) {
-      var okText = !v || el.textContent.toLowerCase().indexOf(v) >= 0;
-      var okCat = !cat || el.getAttribute("data-cat") === cat;
-      var hit = okText && okCat;
-      el.style.display = hit ? "" : "none";
-      if (hit) shown++;
-    });
-    if (empty) empty.style.display = shown ? "none" : "";
-  }
-  box.addEventListener("input", run);
-  if (sel) sel.addEventListener("change", run);
-})();
-</script>
 </body>
 </html>
