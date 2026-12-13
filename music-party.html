@@ -57,7 +57,8 @@
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest ? ev.target.closest(".playbtn") : null;
     if (!b) return;
-    var a = b.parentNode.querySelector("audio");
+    var box = b.closest(".track");
+    var a = box ? box.querySelector("audio") : null;
     if (!a) return;
     if (a.paused) {
       document.querySelectorAll("audio").forEach(function (x) { if (x !== a) x.pause(); });
