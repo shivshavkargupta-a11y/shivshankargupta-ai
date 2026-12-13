@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video — Shiv Shankar Gupta AI</title>
+<meta name="description" content="Apps and projects in the Video category, made by Shiv Shankar Gupta AI.">
+<meta name="theme-color" content="#0a1c33">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i class="dim"></i><i></i><i class="dim"></i><i></i><i></i><i class="dim"></i></span>
+    <h1>Shiv Shankar Gupta AI</h1>
+  </div>
+</div>
+
+<main class="wrap page">
+
+  <h2>Video</h2>
+  <p class="sub">वीडियो — apps and projects</p>
+
+  <label for="srch" class="sub" style="display:block;margin:18px 0 8px">Search apps and projects</label>
+  <input id="srch" class="qbox" type="search" placeholder="Search apps and projects"
+         aria-label="Search apps and projects" style="min-height:auto;padding:13px">
+
+  <div class="catlist" id="list">
+    <p class="empty" id="empty">No apps in this category yet.</p>
+  </div>
+
+  <p style="margin-top:26px">
+    <a class="btn" href="categories.html">All categories</a>
+  </p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Copyright 2026 Shiv Shankar Gupta AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var box = document.getElementById("srch");
+  var list = document.getElementById("list");
+  var empty = document.getElementById("empty");
+  var items = Array.prototype.slice.call(list.querySelectorAll(".appcard"));
+
+  box.addEventListener("input", function () {
+    var v = box.value.toLowerCase().trim();
+    var shown = 0;
+    items.forEach(function (el) {
+      var hit = !v || el.textContent.toLowerCase().indexOf(v) >= 0;
+      el.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    if (empty) empty.style.display = shown ? "none" : "";
+  });
+})();
+</script>
+
+</body>
+</html>

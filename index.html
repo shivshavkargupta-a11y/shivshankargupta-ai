@@ -34,6 +34,21 @@
   </div>
 
   <details class="menu">
+    <summary>Categories</summary>
+    <div class="menulinks">
+      <a href="categories.html">All categories</a>
+      <a href="cat-music.html">Music</a>
+      <a href="cat-health.html">Health</a>
+      <a href="cat-video.html">Video</a>
+      <a href="cat-tools.html">Tools</a>
+      <a href="cat-games.html">Games</a>
+      <a href="cat-education.html">Education</a>
+      <a href="cat-entertain.html">Entertainment</a>
+      <a href="cat-other.html">Other</a>
+    </div>
+  </details>
+
+  <details class="menu">
     <summary>Menu</summary>
     <div class="menulinks">
       <a href="app.html">App Home Page</a>
@@ -45,6 +60,19 @@
 
   <div class="search">
     <input type="search" placeholder="Search apps and projects" aria-label="Search apps and projects">
+  </div>
+
+  <div class="latest">
+    <h2>Apps and Projects</h2>
+    <input id="appsearch" class="qbox" type="search" placeholder="Search apps and projects"
+           aria-label="Search apps and projects" style="min-height:auto;padding:13px;margin-bottom:16px">
+    <div class="applist" id="applist">
+      <a class="appcard" href="app-tv.html">
+        <span class="nm">Shiv Shankar TV</span>
+        <span class="ds">Live TV, in your language &middot; Version 1.0</span>
+      </a>
+    </div>
+    <p class="empty" id="appempty" style="display:none">No app matched your search.</p>
   </div>
 
   <div class="latest">
@@ -77,5 +105,24 @@
 })();
 </script>
 
+<script>
+(function () {
+  var box = document.getElementById("appsearch");
+  var list = document.getElementById("applist");
+  var empty = document.getElementById("appempty");
+  if (!box || !list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll(".appcard"));
+  box.addEventListener("input", function () {
+    var v = box.value.toLowerCase().trim();
+    var shown = 0;
+    items.forEach(function (el) {
+      var hit = !v || el.textContent.toLowerCase().indexOf(v) >= 0;
+      el.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    if (empty) empty.style.display = shown ? "none" : "";
+  });
+})();
+</script>
 </body>
 </html>
